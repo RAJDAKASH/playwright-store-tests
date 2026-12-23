@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corner Store</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="store.css">
+</head>
+<body>
+  <main>
+    <h1>Corner Store</h1>
+    <form id="login" hidden>
+      <h2>Sign in</h2>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button>Sign in</button>
+      <p role="alert"></p>
+    </form>
+    <div id="store" hidden>
+      <section aria-labelledby="products-title">
+        <h2 id="products-title">Products</h2>
+        <label>Search products <input id="search" type="search"></label>
+        <ul id="products" aria-label="Products"></ul>
+        <p id="no-results" hidden>No products found.</p>
+      </section>
+      <section aria-labelledby="cart-title">
+        <h2 id="cart-title">Cart</h2>
+        <ul id="cart" aria-label="Cart"></ul>
+        <p>Total: <strong id="total" data-testid="total"></strong></p>
+        <form id="checkout">
+          <label>Name on card <input name="name" autocomplete="cc-name"></label>
+          <label>Card number <input name="card" inputmode="numeric" autocomplete="cc-number"></label>
+          <button>Place order</button>
+          <p role="alert"></p>
+        </form>
+        <p id="confirmation" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="store.js"></script>
+</body>
+</html>

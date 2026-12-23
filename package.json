@@ -1,0 +1,19 @@
+{
+  "name": "playwright-store-tests",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests for a small online store, written with Playwright",
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
+  }
+}
