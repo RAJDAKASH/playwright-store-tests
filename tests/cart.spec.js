@@ -18,13 +18,13 @@ test('a slow old search cannot replace a newer one', async ({ store, page }) => 
   });
   await store.search.fill('mug');
   await store.search.fill('lamp');
-  await expect(store.products).toHaveText(/Desk lamp/);
+  await expect(store.products).toHaveText([/Desk lamp/]);
 
   const oldAnswer = page.waitForResponse('**/api/products?q=mug');
   releaseOld();
   await (await oldAnswer).finished();
   await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 100)));
-  await expect(store.products).toHaveText(/Desk lamp/);
+  await expect(store.products).toHaveText([/Desk lamp/]);
 });
 
 test('the total follows items and quantities', async ({ store }) => {
